@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Nose Blackhead Removal Game – Play Free Online</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A relaxing 3D ASMR pore-cleaning game. Ease out blackheads with an extractor loop, fingers, tweezers, suction or a pore strip, then fill and close the pores. No download, mobile and desktop.">
+  <meta name="theme-color" content="#1a1512">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Blackhead Removal">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nose Blackhead Removal Game – Play Free Online">
+  <meta property="og:description" content="A calm, satisfying 3D blackhead extraction game with ASMR sounds. Extractor, tweezers, suction, pore strips and scrapers – free in your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1512'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23dca58b'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%230b0807'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="stage" aria-label="3D close-up of a nose with blackheads"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header id="hud" class="hud hidden">
+    <div class="hud-row">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <strong>Blackhead Removal</strong>
+        <span id="levelLabel" class="level">Level 1</span>
+      </div>
+      <div class="hud-actions">
+        <button id="btnSound" class="chip" type="button" aria-pressed="true">Sound on</button>
+        <button id="btnNew" class="chip" type="button">New face</button>
+      </div>
+    </div>
+    <ol class="phases" id="phases" aria-label="Progress">
+      <li data-phase="1" class="active">Extract</li>
+      <li data-phase="2">Fill</li>
+      <li data-phase="3">Close</li>
+    </ol>
+    <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter">
+      <div id="meterFill"></div>
+    </div>
+    <p id="counter" class="counter">0 / 0 blackheads</p>
+  </header>
+
+  <p id="hint" class="hint hidden" role="status"></p>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <nav id="toolbar" class="toolbar hidden" aria-label="Tools"></nav>
+
+  <section id="start" class="overlay">
+    <div class="card">
+      <h1>Nose Blackhead Removal Game</h1>
+      <p class="lead">A calm 3D pore-cleaning game. Ease out every blackhead, fill the pores with serum, then close them with ice.</p>
+      <ul class="how">
+        <li>Pick a tool at the bottom and press on the skin.</li>
+        <li>Drag on the dark background (or use Rotate) to turn the nose. Scroll or pinch to zoom.</li>
+        <li>Headphones make it better.</li>
+      </ul>
+      <button id="btnPlay" class="primary" type="button">Play</button>
+      <p id="glError" class="error hidden" role="alert"></p>
+    </div>
+  </section>
+
+  <section id="done" class="overlay hidden">
+    <div class="card">
+      <h2>Skin is clear</h2>
+      <p id="doneStats" class="lead"></p>
+      <div class="row">
+        <button id="btnNext" class="primary" type="button">Next level</button>
+        <button id="btnReplay" class="secondary" type="button">Replay level</button>
+      </div>
+    </div>
+  </section>
+
+  <noscript><p class="noscript">Nose Blackhead Removal Game needs JavaScript and WebGL to run.</p></noscript>
+
+  <!-- Three.js r128 (UMD build). For offline use, download this file into /js and change the path. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
